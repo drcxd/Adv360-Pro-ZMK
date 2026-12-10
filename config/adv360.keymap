@@ -66,7 +66,29 @@
         };
     };
 
-    combos { compatible = "zmk,combos"; };
+    combos {
+        compatible = "zmk,combos";
+
+        to-layer-0 {
+            bindings = <&to 0>;
+            key-positions = <6 0>;
+        };
+
+        to-layer-1 {
+            bindings = <&to 1>;
+            key-positions = <6 1>;
+        };
+
+        to-layer-2 {
+            bindings = <&to 2>;
+            key-positions = <6 2>;
+        };
+
+        to-layer-3 {
+            bindings = <&to 3>;
+            key-positions = <6 3>;
+        };
+    };
 
     keymap {
         compatible = "zmk,keymap";
@@ -74,33 +96,33 @@
         default_layer {
             display-name = "Base";
             bindings = <
-&kp EQUAL       &kp N1     &kp N2    &kp N3    &kp N4     &kp N5  &tog 1                                                                               &mo 3          &kp N6  &kp N7  &kp N8     &kp N9    &kp N0         &kp MINUS
+&kp EQUAL       &kp N1     &kp N2    &kp N3    &kp N4     &kp N5  &none                                                                                &mo 4          &kp N6  &kp N7  &kp N8     &kp N9    &kp N0         &kp MINUS
 &kp TAB         &kp Q      &kp W     &kp E     &kp R      &kp T   &kp F5                                                                               &kp F8         &kp Y   &kp U   &kp I      &kp O     &kp P          &kp BSLH
 &kp ESC         &kp A      &kp S     &kp D     &kp F      &kp G   &sk LEFT_GUI   &sk LEFT_CONTROL  &sk LEFT_ALT      &sk RIGHT_ALT  &sk RIGHT_CONTROL  &sk RIGHT_GUI  &kp H   &kp J   &kp K      &kp L     &kp SEMICOLON  &kp SQT
 &sk LEFT_SHIFT  &kp Z      &kp X     &kp C     &kp V      &kp B                                    &kp HOME          &kp PAGE_UP                                      &kp N   &kp M   &kp COMMA  &kp DOT   &kp FSLH       &sk RIGHT_SHIFT
-&sltog          &kp GRAVE  &kp CAPS  &kp LEFT  &kp RIGHT          &kp BACKSPACE  &kp DELETE        &kp END           &kp PAGE_DOWN  &kp ENTER          &kp SPACE              &kp UP  &kp DOWN   &kp LBKT  &kp RBKT       &sltog
+&sl 2           &kp GRAVE  &kp CAPS  &kp LEFT  &kp RIGHT          &kp BACKSPACE  &kp DELETE        &kp END           &kp PAGE_DOWN  &kp ENTER          &kp SPACE              &kp UP  &kp DOWN   &kp LBKT  &kp RBKT       &sl 2
             >;
         };
 
-        keypad {
-            display-name = "Kp";
+        home-row-mods {
+            display-name = "hrm";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans  &trans                                      &mo 3   &trans  &trans          &msc SCRL_UP    &trans           &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans                                      &trans  &trans  &mkp MB1        &mmv MOVE_UP    &mkp MB2         &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                  &trans      &trans                  &trans  &trans          &msc SCRL_DOWN  &trans           &trans  &trans
-&trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans      &trans  &trans  &trans          &trans          &trans          &trans           &trans  &trans
+&trans  &trans             &trans           &trans           &trans               &trans  &trans                                                 &trans  &trans  &trans                &trans            &trans            &trans                      &trans
+&trans  &trans             &trans           &trans           &trans               &trans  &trans                                                 &trans  &trans  &trans                &trans            &trans            &trans                      &trans
+&trans  &hrl LEFT_SHIFT A  &hrl LEFT_GUI S  &hrl LEFT_ALT D  &hrl LEFT_CONTROL F  &trans  &kp F6  &kp F10  &kp F11      &kp PRINTSCREEN  &kp F9  &kp F7  &trans  &hrr RIGHT_CONTROL J  &hrr RIGHT_ALT K  &hrr RIGHT_GUI L  &hrr RIGHT_SHIFT SEMICOLON  &trans
+&trans  &trans             &trans           &trans           &trans               &trans                   &trans       &trans                           &trans  &trans                &trans            &trans            &trans                      &trans
+&trans  &trans             &trans           &trans           &trans                       &trans  &trans   &trans       &trans           &trans  &trans          &trans                &trans            &trans            &trans                      &trans
             >;
         };
 
-        fn {
-            display-name = "Fn";
+        fn-mouse {
+            display-name = "fm";
             bindings = <
-&kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &tog 1                                                   &mo 3            &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
-&trans  &trans  &trans  &trans  &trans  &trans  &kp LC(PAUSE_BREAK)                                      &kp PRINTSCREEN  &trans  &trans  &trans  &trans   &trans   &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &kp LA(F4)           &trans  &trans      &trans  &trans  &kp PRINTSCREEN  &trans  &trans  &trans  &trans   &trans   &trans
-&trans  &trans  &trans  &trans  &trans  &trans                               &trans      &trans                           &trans  &trans  &trans  &trans   &trans   &trans
-&trans  &trans  &trans  &trans  &trans          &trans               &trans  &trans      &trans  &trans  &trans                   &trans  &trans  &trans   &trans   &tog 2
+&kp F1  &kp F2  &kp F3          &kp F4          &kp F5           &kp F6  &trans                                          &trans           &kp F7  &kp F8          &kp F9          &kp F10          &kp F11  &kp F12
+&trans  &trans  &trans          &msc SCRL_UP    &trans           &trans  &trans                                          &trans           &trans  &mkp MB1        &mmv MOVE_UP    &mkp MB2         &trans   &trans
+&trans  &trans  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_RIGHT  &trans  &kp LA(F4)  &trans  &trans      &trans  &trans  &kp PRINTSCREEN  &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans   &trans
+&trans  &trans  &trans          &trans          &trans           &trans                      &trans      &trans                           &trans  &trans          &trans          &trans           &trans   &trans
+&trans  &trans  &trans          &trans          &trans                   &trans      &trans  &trans      &trans  &trans  &trans                   &trans          &trans          &trans           &trans   &trans
             >;
         };
 
