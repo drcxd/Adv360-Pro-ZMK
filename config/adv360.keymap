@@ -71,22 +71,22 @@
 
         to-layer-0 {
             bindings = <&to 0>;
-            key-positions = <6 0>;
+            key-positions = <6 41>;
         };
 
         to-layer-1 {
             bindings = <&to 1>;
-            key-positions = <6 1>;
+            key-positions = <6 42>;
         };
 
         to-layer-2 {
             bindings = <&to 2>;
-            key-positions = <6 2>;
+            key-positions = <6 43>;
         };
 
         to-layer-3 {
             bindings = <&to 3>;
-            key-positions = <6 3>;
+            key-positions = <6 44>;
         };
     };
 
@@ -107,11 +107,11 @@
         home-row-mods {
             display-name = "hrm";
             bindings = <
-&trans  &trans             &trans           &trans           &trans               &trans  &trans                                                 &trans  &trans  &trans                &trans            &trans            &trans                      &trans
-&trans  &trans             &trans           &trans           &trans               &trans  &trans                                                 &trans  &trans  &trans                &trans            &trans            &trans                      &trans
-&trans  &hrl LEFT_SHIFT A  &hrl LEFT_GUI S  &hrl LEFT_ALT D  &hrl LEFT_CONTROL F  &trans  &kp F6  &kp F10  &kp F11      &kp PRINTSCREEN  &kp F9  &kp F7  &trans  &hrr RIGHT_CONTROL J  &hrr RIGHT_ALT K  &hrr RIGHT_GUI L  &hrr RIGHT_SHIFT SEMICOLON  &trans
-&trans  &trans             &trans           &trans           &trans               &trans                   &trans       &trans                           &trans  &trans                &trans            &trans            &trans                      &trans
-&trans  &trans             &trans           &trans           &trans                       &trans  &trans   &trans       &trans           &trans  &trans          &trans                &trans            &trans            &trans                      &trans
+&trans  &trans           &trans           &trans               &trans             &trans  &trans                                                 &trans  &trans  &trans              &trans                &trans            &trans                    &trans
+&trans  &trans           &trans           &trans               &trans             &trans  &trans                                                 &trans  &trans  &trans              &trans                &trans            &trans                    &trans
+&trans  &hrl LEFT_GUI A  &hrl LEFT_ALT S  &hrl LEFT_CONTROL D  &hrl LEFT_SHIFT F  &trans  &kp F6  &kp F10  &kp F11      &kp PRINTSCREEN  &kp F9  &kp F7  &trans  &hrr RIGHT_SHIFT J  &hrr RIGHT_CONTROL K  &hrr RIGHT_ALT L  &hrr RIGHT_GUI SEMICOLON  &trans
+&trans  &trans           &trans           &trans               &trans             &trans                   &trans       &trans                           &trans  &trans              &trans                &trans            &trans                    &trans
+&trans  &trans           &trans           &trans               &trans                     &trans  &trans   &trans       &trans           &trans  &trans          &trans              &trans                &trans            &trans                    &trans
             >;
         };
 
@@ -121,7 +121,7 @@
 &kp F1  &kp F2  &kp F3          &kp F4          &kp F5           &kp F6  &trans                                          &trans           &kp F7  &kp F8          &kp F9          &kp F10          &kp F11  &kp F12
 &trans  &trans  &trans          &msc SCRL_UP    &trans           &trans  &trans                                          &trans           &trans  &mkp MB1        &mmv MOVE_UP    &mkp MB2         &trans   &trans
 &trans  &trans  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_RIGHT  &trans  &kp LA(F4)  &trans  &trans      &trans  &trans  &kp PRINTSCREEN  &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans   &trans
-&trans  &trans  &trans          &trans          &trans           &trans                      &trans      &trans                           &trans  &trans          &trans          &trans           &trans   &trans
+&trans  &trans  &trans          &trans          &trans           &trans                      &trans      &trans                           &trans  &trans          &mkp MB3        &trans           &trans   &trans
 &trans  &trans  &trans          &trans          &trans                   &trans      &trans  &trans      &trans  &trans  &trans                   &trans          &trans          &trans           &trans   &trans
             >;
         };
